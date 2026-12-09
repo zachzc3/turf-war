@@ -245,6 +245,162 @@
   .srow.status-champion .srow-pts{color:var(--accent);}
 
   .site-foot{color:var(--ink-muted);font-size:.78rem;text-align:center;margin-top:6px;}
+
+  #poolView:not([hidden]) { display:grid; gap:24px; }
+  .machine-tabs,.machine-controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .machine-controls { margin:16px 0 8px; }
+  .machine-controls label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+  .machine-tabs button,.machine-controls button,#machineView select {
+    font:inherit;
+    color:var(--ink);
+    background:var(--surface);
+    border:1px solid var(--ink-muted);
+    border-radius:8px;
+    min-height:40px;
+    padding:7px 12px;
+  }
+  .machine-tabs button,.machine-controls button,.machine-details summary { cursor:pointer; }
+  .machine-tabs button:hover,.machine-controls button:hover,#machineView select:hover { background:var(--surface-2); }
+  .machine-tabs button[aria-pressed="true"] { background:var(--ink); color:var(--surface); border-color:var(--ink); }
+  .machine-tabs button:focus-visible,.machine-controls button:focus-visible,#machineView select:focus-visible,.machine-details summary:focus-visible {
+    outline:2px solid var(--ink);
+    outline-offset:2px;
+  }
+  #machineView option { color:var(--ink); background:var(--surface); }
+  .machine-results { margin:16px 0; padding:14px; background:var(--surface-2); border-radius:8px; }
+  .machine-results p { margin:8px 0; }
+  .machine-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:8px 14px; }
+  .machine-game { display:grid; align-content:start; gap:5px; padding:6px 0; }
+  .machine-game select { width:100%; min-width:0; }
+  .machine-details { margin-top:16px; }
+  .machine-seeds { display:flex; gap:14px 28px; flex-wrap:wrap; margin-top:12px; }
+  .machine-seeds ol { margin:6px 0 0; padding-inline-start:24px; }
+  #machineView a { color:inherit; }
+
+
+.machine-layout{display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,2.6fr);gap:18px;align-items:start}
+.machine-schedule{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--surface-2);border-radius:12px;padding:12px}
+.machine-schedule .machine-controls{margin-top:0}
+.machine-pick{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;margin:8px 0}
+.machine-pick button,.machine-mode button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:6px}
+.machine-pick button:hover,.machine-mode button:hover{border-color:var(--ink-muted)}
+.machine-pick button:focus-visible,.machine-mode button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.machine-mode button[aria-pressed=true]{background:var(--good-bg);border-color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.machine-pick .team-pick{display:grid;justify-items:center;align-content:center;gap:2px;font-size:.75rem;padding-inline:2px}
+.machine-pick .tie-pick{font-size:.72rem}
+.machine-logo{width:27px;height:27px;object-fit:contain;vertical-align:middle;margin-right:4px}
+.team-pick .machine-logo{width:36px;height:36px;margin:0}
+.machine-mode{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 6px}
+.machine-mode h3{margin-right:auto}
+.machine-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.machine-table-wrap{overflow:auto}
+.machine-table{width:100%;border-collapse:collapse;font-size:.77rem;font-variant-numeric:tabular-nums}
+.machine-table :is(th,td){padding:6px 4px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+.machine-table th,.machine-pick small{color:var(--ink-muted)}
+.machine-table .machine-logo{width:21px;height:21px}
+.machine-seeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.machine-seeds li{padding:2px 0;font-size:.84rem}
+.machine-scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:8px}
+.machine-score{padding:8px;background:var(--surface);border-radius:8px;font-size:.8rem}
+.machine-score strong{display:block;margin-top:4px;font-size:1rem}
+@media(max-width:780px){.machine-layout{display:flex;flex-direction:column}.machine-schedule,.machine-dashboard{width:100%}.machine-schedule{position:static;max-height:300px}#machineGames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:0 6px}}
+
+  .scenario-bracket{margin-top:26px}
+  .scenario-bracket h2{font-size:1.25rem}
+  .scenario-tree-scroll{overflow-x:auto;padding:4px 1px 10px}
+  .scenario-conference{min-width:560px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:14px;margin-bottom:10px}
+  .scenario-conference h3{margin:0 0 8px;font-size:1rem;color:var(--ink)}
+  .scenario-rounds{display:grid;grid-template-columns:28% 28% 28%;justify-content:space-between;color:var(--ink-muted);font-size:.72rem;font-weight:700}
+  .scenario-tree{height:304px;position:relative}
+  .scenario-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--ink-muted);opacity:.5}
+  .scenario-lines path{stroke:currentColor;stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
+  .scenario-slot{position:absolute;width:28%;left:var(--x);top:var(--y);transform:translateY(-50%)}
+  .scenario-match,.scenario-bye{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+  .scenario-team,.scenario-bye{display:flex;align-items:center;gap:5px;padding:3px 6px;min-height:31px;color:var(--ink);font:inherit;font-size:.76rem}
+  .scenario-team{width:100%;background:var(--surface);border:0;text-align:left;cursor:pointer}
+  .scenario-team + .scenario-team{border-top:1px solid var(--line)}
+  .scenario-team[aria-pressed=true]{background:var(--good-bg);box-shadow:inset 3px 0 var(--accent);font-weight:700}
+  .scenario-team:hover{box-shadow:inset 0 0 0 1px var(--ink-muted)}
+  .scenario-team:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .scenario-team .machine-logo,.scenario-bye .machine-logo{width:23px;height:23px;margin:0}
+  .scenario-seed{color:var(--ink-muted);min-width:1.2em;font-variant-numeric:tabular-nums}
+  .scenario-pct{margin-left:auto;font-variant-numeric:tabular-nums}
+  .scenario-final{max-width:340px;margin:6px auto 0;padding:12px;border:1px solid var(--accent);border-radius:12px;background:var(--surface-2)}
+  .scenario-final h3{margin-top:0;color:var(--ink)}
+
+  .odds-cards,.rooting-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+  .odds-person,.rooting-person{border:1px solid var(--line);border-top:3px solid var(--person);border-radius:10px;padding:12px;background:var(--surface)}
+  .odds-person h3,.rooting-person h3{margin:0 0 6px;color:var(--ink)}
+  .odds-person strong{font:700 1.8rem 'Oswald',sans-serif}
+  .odds-person p,.rooting-person p{margin:6px 0;font-size:.8rem;color:var(--ink-muted)}
+  .odds-person progress{width:100%;height:9px;display:block;margin:8px 0;accent-color:var(--person)}
+  .rooting-person ol{list-style:none;padding:0;margin:0}
+  .rooting-person li{padding:8px 0;border-top:1px solid var(--line);font-size:.82rem}
+  .rooting-person li small{display:block;color:var(--ink-muted);margin-top:3px}
+  .rooting-help{color:var(--good);font-weight:700}
+  #oddsView select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--ink-muted);border-radius:8px;padding:6px 10px}
+
+  .machine-pick button[data-state="model"] {
+    background:var(--good-bg);
+    border:1px dashed var(--ink-muted);
+  }
+  .machine-pick button[data-state="locked"] {
+    background:var(--surface);
+    background:color-mix(in srgb, var(--p-zach) 13%, var(--surface));
+    border-color:var(--p-zach);
+    box-shadow:inset 0 -3px var(--p-zach);
+  }
+  .machine-pick button[data-state="model"]::after,
+  .machine-pick button[data-state="locked"]::after {
+    display:block;
+    font-size:.65rem;
+    font-weight:700;
+    line-height:1.2;
+  }
+  .machine-pick button[data-state="model"]::after { content:"Model"; color:var(--ink-muted); }
+  .machine-pick button[data-state="locked"]::after { content:"Locked"; color:var(--ink); }
+  .machine-pick-legend { margin:0 0 8px; font-size:.73rem; line-height:1.45; color:var(--ink-muted); }
+  .odds-up { color:#226b41; }
+  .odds-down { color:#a9312b; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .odds-up { color:var(--good); }
+    :root:not([data-theme="light"]) .odds-down { color:var(--bad); }
+  }
+  :root[data-theme="dark"] .odds-up { color:var(--good); }
+  :root[data-theme="dark"] .odds-down { color:var(--bad); }
+
+  .original-bracket-summary { margin:12px 0 16px; padding:12px; border:1px solid var(--line); border-inline-start:4px solid var(--bracket-person); border-radius:8px; background:var(--surface-2); }
+  .original-bracket-summary h3 { margin:0 0 4px; color:var(--ink); }
+  .original-bracket-summary p { margin:0; font-size:.85rem; }
+  .original-bracket-row { cursor:default; }
+  .original-bracket-row:hover { box-shadow:none; }
+  .original-bracket-row[data-advanced] { background:var(--good-bg); box-shadow:inset 3px 0 var(--bracket-person); font-weight:700; }
+  .original-bracket-row small { margin-inline-start:auto; color:var(--ink-muted); }
+
+  .scenario-explorer { margin-top:22px; border-top:1px solid var(--line); padding-top:16px; }
+  .scenario-tools,.scenario-pager { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  .scenario-tools button,.scenario-pager button,.scenario-route button,.scenario-replay button {
+    font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--ink-muted);
+    border-radius:8px; padding:6px 9px; cursor:pointer;
+  }
+  .scenario-tools button:focus-visible,.scenario-pager button:focus-visible,.scenario-route button:focus-visible,
+  .scenario-replay button:focus-visible,.scenario-bar:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  .scenario-pager button:disabled { opacity:.55; cursor:default; }
+  .scenario-chart-wrap { overflow-x:auto; margin:10px 0; padding:4px; }
+  .scenario-chart { display:flex; align-items:stretch; min-width:max(100%,520px); min-height:130px; gap:4px; }
+  .scenario-bar { display:flex; flex:1 0 24px; min-width:0; justify-content:end; flex-direction:column; gap:4px;
+    align-items:center; color:var(--ink); background:transparent; border:1px solid transparent; border-radius:6px; cursor:pointer; padding:3px 1px; }
+  .scenario-bar[aria-pressed="true"] { border-color:var(--ink-muted); background:var(--surface-2); }
+  .scenario-bar span { width:85%; border-radius:4px 4px 0 0; background:var(--good); min-height:3px; }
+  .scenario-bar[data-kind="loss"] span { background:var(--bad); }
+  .scenario-bar[data-kind="tie"] span { background:var(--accent); }
+  .scenario-bar small { font-size:.66rem; white-space:nowrap; }
+  .scenario-routes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:8px; }
+  .scenario-route { background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .scenario-route p { margin:5px 0; font-size:.79rem; }
+  .scenario-route button { margin-top:4px; }
+  .scenario-replay { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .scenario-replay[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -257,11 +413,19 @@
     <p class="sub">Zach, Ryan, and Danny each picked their own 7 seeds per conference before the season. This page is a snapshot Zach refreshes by hand as standings and playoff results come in.</p>
   </header>
 
+  <nav class="machine-tabs" aria-label="Turf War views">
+    <button type="button" id="showPool" aria-pressed="true">Pool standings</button>
+    <button type="button" id="showMachine" aria-pressed="false">Playoff Machine</button>
+    <button type="button" id="showOdds" aria-pressed="false">Odds &amp; Rooting Guide</button>
+    <button type="button" id="showBrackets" aria-pressed="false">Brackets</button>
+  </nav>
+  <div id="poolView">
+
   <section class="card">
     <h2>Scoring</h2>
     <div class="scoring-grid">
       <div>
-        <h3>Per team, cumulative &middot; 62 pts max</h3>
+        <h3>Correct bracket picks, cumulative &middot; 62 pts max</h3>
         <ul class="scoring-list">
           <li><span>Makes the playoffs</span><b>+1</b></li>
           <li><span>Reaches the Divisional round</span><b>+2</b></li>
@@ -278,7 +442,7 @@
         </ul>
       </div>
     </div>
-    <p class="sub" style="margin-top:12px;">Points stack per team as it advances &mdash; a Super Bowl champ on your roster alone is worth 1+2+3+5+10 = 21. A perfect field with every seed exactly right is 81.</p>
+    <p class="sub" style="margin-top:12px;">Each correct round pick earns its points. Calling the champion correctly earns 1+2+3+5+10 = 21 if you also called that team to reach every earlier round. A perfect field with every seed exactly right is 81.</p>
   </section>
 
   <section>
@@ -299,6 +463,75 @@
   </section>
 
   <p class="site-foot">Wild Card is always 2v7 / 3v6 / 4v5. The Divisional round here re-seeds: the 1-seed plays the lowest surviving seed, the other two winners meet.</p>
+  </div>
+  <section class="card" id="machineView" hidden>
+    <h2>Playoff Machine</h2>
+    <p class="sub">Change any result in Weeks 14–18 to see the projected seeds, Super Bowl winner, and Turf War scores.</p>
+
+    <div class="scenario-replay" id="scenarioReplay" hidden><strong>Replaying a simulated result</strong><button type="button" id="scenarioRestore">Restore my picks &amp; return to scenarios</button></div>
+    <div class="machine-layout">
+      <aside class="machine-schedule" aria-label="Regular-season picks">
+        <div class="machine-controls"><label>Week <select id="machineWeek"></select></label><button type="button" id="machineReset">Reset picks</button></div>
+        <p class="machine-pick-legend"><strong>Model</strong> = favorite, game still simulated. <strong>Locked</strong> = fixed result. Click again to unlock.</p>
+        <div id="machineGames"></div>
+      </aside>
+      <div class="machine-dashboard">
+        <div class="machine-results" id="machineResults" aria-live="polite"></div>
+        <div class="machine-mode"><h3>Projected standings</h3>
+          <button type="button" data-standings="division" aria-pressed="true">Division</button>
+          <button type="button" data-standings="conference" aria-pressed="false">Conference</button>
+        </div>
+        <p class="sub">Δ Win % is the change in projected winning percentage from the default scenario.</p>
+        <div class="machine-tables" id="machineStandings"></div>
+      </div>
+    </div>
+    <section class="scenario-bracket" aria-labelledby="scenarioTitle">
+      <h2 id="scenarioTitle">Projected playoff bracket</h2>
+      <p class="sub">Click a team to advance it. Percentages are model win chances. The divisional round reseeds.</p>
+      <div id="machinePlayoffs"></div>
+    </section>
+    <details class="machine-details">
+      <summary>Model and sources</summary>
+      <p class="sub">Starts from the Dec. 8 standings and <a href="https://playoffpicture.org/nfl/power-rankings/">opponent-adjusted power ratings</a> through Week 13. The default pick favors the higher rating after adding 1.5 points for home field. Matchup percentages use a logistic estimate from that adjusted rating gap. The Super Bowl uses neutral field. The <a href="https://www.nfl.com/schedules/2026/">NFL schedule</a> is fixed for this snapshot.</p>
+      <p class="sub">Seeding uses projected win percentage, head-to-head for tied teams when their remaining matchup provides a decisive result, then the Week 13 conference order. Full NFL tiebreakers can produce different seeds. Pool scores use the original Turf War rules.</p>
+    </details>
+  </section>
+
+
+  <section class="card" id="oddsView" hidden>
+    <h2>Pool Odds &amp; Rooting Guide</h2>
+    <p class="sub" id="oddsStatus" role="status"></p>
+    <div class="odds-cards" id="oddsCards"></div>
+    <section class="scenario-explorer" aria-labelledby="scenarioExplorerTitle">
+      <h3 id="scenarioExplorerTitle">Scenario Explorer</h3>
+      <p class="sub">Choose a player and a score-margin bar to browse simulated paths. Each replay fills in the exact games and bracket from that run.</p>
+      <div class="scenario-tools">
+        <label>Player <select id="scenarioPlayer"></select></label>
+        <button type="button" id="scenarioSimulate">Run new simulations</button>
+      </div>
+      <div class="scenario-chart-wrap"><div class="scenario-chart" id="scenarioChart" aria-label="Pool score-margin distribution"></div></div>
+      <p class="sub" id="scenarioRange"></p>
+      <div class="scenario-routes" id="scenarioRoutes"></div>
+      <div class="scenario-pager">
+        <button type="button" id="scenarioPrev">Previous</button>
+        <span id="scenarioPage"></span>
+        <button type="button" id="scenarioNext">Next</button>
+      </div>
+    </section>
+    <div class="machine-controls"><label>Rooting guide <select id="rootingWeek"></select></label></div>
+    <p class="sub">Games are ranked by how much each result swings that player's share of first place. Picks locked in the Playoff Machine stay fixed.</p>
+    <div class="rooting-grid" id="rootingGuide"></div>
+    <details class="machine-details"><summary>How to read the odds</summary>
+      <p class="sub">The model simulates the remaining games and playoffs using the same ratings, schedule, and simplified tiebreakers as the Playoff Machine. First-place share splits ties equally. For each matchup, the swing is the difference between the two conditional first-place shares. Playoff matchups appear when both outcomes have enough simulations. Future regular-season ties are only included if you pick one. Locking a playoff matchup fixes the projected playoff field and the earlier rounds needed for that matchup. Clear those picks to simulate the regular season again.</p>
+    </details>
+  </section>
+
+  <section class="card" id="bracketsView" hidden>
+    <h2>Brackets</h2>
+    <p class="sub">The original preseason picks for all three players.</p>
+    <div class="machine-tabs" aria-label="Choose a player's bracket" id="bracketPlayers"></div>
+    <div id="originalBracket"></div>
+  </section>
 </div>
 
 <script>
@@ -331,10 +564,10 @@
   // Snapshot Claude/Zach pushes here by hand and redeploys. Not live-editable on this page.
   var ACTUAL = {
     seeds:{
-      AFC:['Bills','Jaguars','Bengals','Broncos','Chiefs','Steelers','Patriots'],
-      NFC:['49ers','Bears','Giants','Panthers','Lions','Vikings','Rams']
+      AFC:['Bills','Broncos','Jaguars','Steelers','Chiefs','Bengals','Patriots'],
+      NFC:['49ers','Bears','Giants','Panthers','Lions','Vikings','Packers']
     },
-    seedsAsOf:'Nov 29, 2026 (Week 12)',
+    seedsAsOf:'Dec 7, 2026 (after Week 13)',
     wc:{ AFC:[null,null,null], NFC:[null,null,null] },
     div:{ AFC:[null,null], NFC:[null,null] },
     conf:{ AFC:null, NFC:null },
@@ -394,22 +627,19 @@
     return alive ? 'alive' : 'eliminated';
   }
 
-  // Cumulative points a single real team has banked so far (1/2/3/5/10 stacking).
-  // A bye team only banks its Divisional-round credit once the Wild Card round has
-  // actually been played out (proof the regular season is truly over and the bye is
-  // locked in) - not just because it currently sits at the top seed in a live standings
-  // snapshot that can still change every week.
-  function milestonePoints(team, f){
-    if (!team || !f.seededTeams[team]) return 0;
-    var pts = 1;
-    var reachedDivisional = f.wc.indexOf(team)!==-1 || (f.wcComplete && f.byes.indexOf(team)!==-1);
-    if (reachedDivisional) pts += 2; else return pts;
-    var tier3 = {}; f.div.forEach(function(t){ tier3[t]=true; });
-    if (tier3[team]) pts += 3; else return pts;
-    var tier4 = {}; f.conf.forEach(function(t){ tier4[t]=true; });
-    if (tier4[team]) pts += 5; else return pts;
-    if (f.sb && team === f.sb) pts += 10;
-    return pts;
+
+  // Award each milestone when the saved bracket and the actual round both include the team.
+  // The top seed's bye counts after the Wild Card round confirms the locked playoff field.
+  function milestonePoints(team, predConf, predChampion, f){
+    if (!team || !predConf.seeds.includes(team) || !f.seededTeams[team]) return 0;
+    var points = 1;
+    var predictedDivisional = predConf.seeds[0] === team || predConf.wc.includes(team);
+    var reachedDivisional = f.wc.includes(team) || (f.wcComplete && f.byes.includes(team));
+    if (predictedDivisional && reachedDivisional) points += 2;
+    if (predConf.div.includes(team) && f.div.includes(team)) points += 3;
+    if (predConf.champ === team && f.conf.includes(team)) points += 5;
+    if (predChampion === team && f.sb === team) points += 10;
+    return points;
   }
 
   // +1.5 per predicted top-4 (division-winner) seed that's a real top-4 team, regardless of exact slot.
@@ -431,7 +661,10 @@
 
   function scorePerson(pred, f, real){
     var bd = { adv:0, divw:0, seed:0 };
-    pred.AFC.seeds.concat(pred.NFC.seeds).forEach(function(t){ bd.adv += milestonePoints(t, f); });
+    ['AFC','NFC'].forEach(function(side){
+      var picks = pred[side];
+      picks.seeds.forEach(function(team){ bd.adv += milestonePoints(team, picks, pred.sb, f); });
+    });
     bd.divw = divisionWinnerPoints(pred.AFC, real.AFC) + divisionWinnerPoints(pred.NFC, real.NFC);
     bd.seed = correctSeedPoints(pred.AFC, real.AFC) + correctSeedPoints(pred.NFC, real.NFC);
     var total = Math.round((bd.adv + bd.divw + bd.seed) * 10) / 10;
@@ -627,12 +860,12 @@
     el.appendChild(sbSection);
   }
 
-  function predSeedRowsHtml(predConf, realConf, f){
+  function predSeedRowsHtml(predConf, predChampion, realConf, f){
     var realTop4 = {};
     if (realConf.seedsKnown) realConf.seeds.slice(0,4).forEach(function(t){ if (t) realTop4[t]=true; });
     var rows = predConf.seeds.map(function(team, i){
       var status = teamStatus(team, f);
-      var pts = milestonePoints(team, f);
+      var pts = milestonePoints(team, predConf, predChampion, f);
       var badges = '';
       if (i < 4 && realTop4[team]) badges += '<span class="badge badge-div">DIV</span>';
       if (realConf.seedsKnown && realConf.seeds[i] === team) badges += '<span class="badge badge-seed">SEED</span>';
@@ -651,7 +884,7 @@
 
   function predConfHtml(side, pred, real, f){
     var html = '<div class="pred-conf"><div class="pred-conf-label">'+side+'</div>';
-    html += predSeedRowsHtml(pred[side], real[side], f);
+    html += predSeedRowsHtml(pred[side], pred.sb, real[side], f);
     html += '</div>';
     return html;
   }
@@ -679,9 +912,655 @@
     renderPredictions(real, f);
     var note = document.getElementById('asOfNote');
     note.innerHTML = ACTUAL.seedsAsOf
-      ? '<span class="dot"></span>Live regular-season standings as of '+esc(ACTUAL.seedsAsOf)
+      ? '<span class="dot"></span>Projected playoff seeds as of '+esc(ACTUAL.seedsAsOf)
       : '';
   }
+
+
+  const ratings = [["49ers",[11,1],7.2],["Bills",[10,2],6.4],["Chiefs",[9,3],6.1],["Jaguars",[8,4],5.7],["Bears",[10,2],5.6],["Seahawks",[7,5],4.4],["Lions",[9,3],4],["Bengals",[8,4],3.8],["Vikings",[9,3],3.7],["Rams",[7,5],3.4],["Broncos",[9,3],2.5],["Steelers",[8,4],1.9],["Patriots",[7,5],1.6],["Texans",[5,7],1.3],["Packers",[7,5],1.2],["Buccaneers",[4,8],0.1],["Panthers",[6,6],-0.5],["Giants",[7,4,1],-0.7],["Cowboys",[5,8],-1.2],["Browns",[7,5],-1.5],["Raiders",[5,7],-2],["Commanders",[5,6,1],-2],["Falcons",[3,9],-3],["Jets",[4,8],-3],["Saints",[3,9],-3.6],["Ravens",[4,8],-4],["Eagles",[4,8],-4.8],["Colts",[3,9],-5.1],["Dolphins",[1,11],-6.4],["Cardinals",[4,9],-6.7],["Titans",[2,10],-6.8],["Chargers",[1,11],-7.5]];
+  const schedule = [[14,"Vikings","Patriots"],[14,"Buccaneers","Ravens"],[14,"Saints","Panthers"],[14,"Falcons","Browns"],[14,"Titans","Lions"],[14,"Bears","Dolphins"],[14,"Broncos","Jets"],[14,"Colts","Eagles"],[14,"Texans","Commanders"],[14,"Chargers","Raiders"],[14,"Chiefs","Bengals"],[14,"Giants","Seahawks"],[14,"Rams","49ers"],[14,"Bills","Packers"],[14,"Steelers","Jaguars"],[15,"49ers","Chargers"],[15,"Seahawks","Eagles"],[15,"Bears","Bills"],[15,"Bengals","Panthers"],[15,"Dolphins","Packers"],[15,"Jaguars","Texans"],[15,"Browns","Giants"],[15,"Ravens","Steelers"],[15,"Saints","Buccaneers"],[15,"Colts","Titans"],[15,"Falcons","Commanders"],[15,"Jets","Cardinals"],[15,"Cowboys","Rams"],[15,"Broncos","Raiders"],[15,"Lions","Vikings"],[15,"Patriots","Chiefs"],[16,"Texans","Eagles"],[16,"Packers","Bears"],[16,"Bills","Broncos"],[16,"Rams","Seahawks"],[16,"Buccaneers","Falcons"],[16,"Bengals","Colts"],[16,"Commanders","Vikings"],[16,"Panthers","Steelers"],[16,"Browns","Ravens"],[16,"Chargers","Dolphins"],[16,"Cardinals","Saints"],[16,"Patriots","Jets"],[16,"Titans","Raiders"],[16,"49ers","Chiefs"],[16,"Jaguars","Cowboys"],[16,"Giants","Lions"],[17,"Ravens","Bengals"],[17,"Commanders","Jaguars"],[17,"Chiefs","Chargers"],[17,"Broncos","Patriots"],[17,"Rams","Buccaneers"],[17,"Saints","Falcons"],[17,"Seahawks","Panthers"],[17,"Colts","Browns"],[17,"Giants","Cowboys"],[17,"Bills","Dolphins"],[17,"Vikings","Jets"],[17,"Steelers","Titans"],[17,"Raiders","Cardinals"],[17,"Lions","Bears"],[17,"Eagles","49ers"],[17,"Texans","Packers"],[18,"49ers","Cardinals"],[18,"Steelers","Ravens"],[18,"Jets","Bills"],[18,"Falcons","Panthers"],[18,"Browns","Bengals"],[18,"Chargers","Broncos"],[18,"Lions","Packers"],[18,"Titans","Texans"],[18,"Jaguars","Colts"],[18,"Raiders","Chiefs"],[18,"Seahawks","Rams"],[18,"Bears","Vikings"],[18,"Dolphins","Patriots"],[18,"Buccaneers","Saints"],[18,"Eagles","Giants"],[18,"Cowboys","Commanders"]];
+  const divisions = [
+    ['Bills','Patriots','Jets','Dolphins'], ['Steelers','Bengals','Browns','Ravens'],
+    ['Jaguars','Texans','Colts','Titans'], ['Broncos','Chiefs','Raiders','Chargers'],
+    ['Giants','Commanders','Cowboys','Eagles'], ['Bears','Lions','Vikings','Packers'],
+    ['Panthers','Buccaneers','Falcons','Saints'], ['49ers','Seahawks','Rams','Cardinals']
+  ];
+  const baseline = {
+    AFC: ACTUAL.seeds.AFC.concat(['Browns','Texans','Raiders','Jets','Ravens','Colts','Titans','Chargers','Dolphins']),
+    NFC: ACTUAL.seeds.NFC.concat(['Seahawks','Rams','Commanders','Cowboys','Buccaneers','Eagles','Cardinals','Falcons','Saints'])
+  };
+  const power = Object.fromEntries(ratings.map(([team, , rating]) => [team, rating]));
+  const regularPicks = new Map();
+  const playoffPicks = new Map();
+  const weekSelect = document.getElementById('machineWeek');
+  const gamesPanel = document.getElementById('machineGames');
+  const playoffPanel = document.getElementById('machinePlayoffs');
+
+
+  const teamCodes = Object.fromEntries(divisions.flat().map((team, i) => [team,
+    'buf ne nyj mia pit cin cle bal jax hou ind ten den kc lv lac nyg wsh dal phi chi det min gb car tb atl no sf sea lar ari'.split(' ')[i]]));
+  const divisionNames = ['AFC East','AFC North','AFC South','AFC West','NFC East','NFC North','NFC South','NFC West'];
+  const currentRecords = Object.fromEntries(ratings.map(([team, record]) => [team, record]));
+  const standingsButtons = [...document.querySelectorAll('[data-standings]')];
+  let standingsMode = 'division';
+
+  function logo(team) {
+    return '<img class="machine-logo" loading="lazy" alt="" src="https://a.espncdn.com/i/teamlogos/nfl/500/' + teamCodes[team] + '.png">';
+  }
+
+  function recordText({points, played, ties}) {
+    const wins = points - ties / 2;
+    return [wins, played - wins - ties].concat(ties || []).join('–');
+  }
+
+  function standingsTable(label, teams, records, seeds) {
+    return '<section><h3>' + esc(label) + '</h3><div class="machine-table-wrap"><table class="machine-table">' +
+      '<thead><tr><th scope="col">Team</th><th scope="col">Now</th><th scope="col">Proj.</th><th scope="col">Δ Win %</th><th scope="col">Seed</th></tr></thead><tbody>' +
+      teams.map(team => {
+        const seed = seeds.indexOf(team) + 1;
+        const record = records[team];
+        const base = modelRecords[team];
+        const delta = 100 * (record.points / record.played - base.points / base.played);
+        const change = Math.abs(delta) < .05 ? '–' : (delta > 0 ? '+' : '−') + Math.abs(delta).toFixed(1) + ' pp';
+        return '<tr><td>' + logo(team) + esc(team) + '</td><td>' + currentRecords[team].join('–') +
+          '</td><td>' + recordText(record) + '</td><td>' + change + '</td><td>' +
+          (seed === 1 ? '#1 Bye' : seed ? '#' + seed : 'Out') + '</td></tr>';
+      }).join('') + '</tbody></table></div></section>';
+  }
+
+  function renderStandings({seeds, records, order}) {
+    document.getElementById('machineStandings').innerHTML = ['AFC','NFC'].map((side, index) => {
+      const conf = divisions.slice(index * 4, index * 4 + 4);
+      if (standingsMode === 'conference') {
+        const outside = conf.flat().filter(team => !seeds[side].includes(team));
+        return standingsTable(side, seeds[side].concat(order(outside, side)), records, seeds[side]);
+      }
+      return conf.map((division, i) => standingsTable(divisionNames[index * 4 + i],
+        order(division, side), records, seeds[side])).join('');
+    }).join('');
+  }
+
+  function favorite(away, home, neutral) {
+    return power[home] + (neutral ? 0 : 1.5) >= power[away] ? home : away;
+  }
+
+  function scenarioSeeds(simulatedPicks) {
+    const records = Object.fromEntries(ratings.map(([team, [wins, losses, ties = 0]]) =>
+      [team, { points: wins + ties / 2, played: wins + losses + ties, ties }]));
+    const headToHead = new Map();
+    schedule.forEach(([week, away, home], id) => {
+      const pick = simulatedPicks ? simulatedPicks[id] : (regularPicks.get(id) || favorite(away, home, false));
+      records[away].played++;
+      records[home].played++;
+      if (pick === 'tie') {
+        records[away].points += 0.5;
+        records[home].points += 0.5;
+        records[away].ties++;
+        records[home].ties++;
+      } else {
+        records[pick].points++;
+        headToHead.set(pick + '/' + (pick === home ? away : home), true);
+      }
+    });
+    function order(teams, side) {
+      const groups = new Map();
+      teams.forEach(team => {
+        const { points, played } = records[team];
+        const pct = points / played;
+        if (!groups.has(pct)) groups.set(pct, []);
+        groups.get(pct).push(team);
+      });
+      return [...groups].sort(([a], [b]) => b - a).flatMap(([, tied]) => {
+        if (tied.length === 2) {
+          const [a, b] = tied;
+          const ab = headToHead.has(a + '/' + b);
+          const ba = headToHead.has(b + '/' + a);
+          if (ab !== ba) return ab ? [a, b] : [b, a];
+        }
+        return tied.sort((a, b) => baseline[side].indexOf(a) - baseline[side].indexOf(b));
+      });
+    }
+    const seeds = {};
+    ['AFC','NFC'].forEach((side, index) => {
+      const conference = divisions.slice(index * 4, index * 4 + 4);
+      const winners = order(conference.map(division => order(division, side)[0]), side);
+      const wildCards = order(conference.flat().filter(team => !winners.includes(team)), side);
+      seeds[side] = winners.concat(wildCards.slice(0, 3));
+    });
+    return { seeds, records, order };
+  }
+
+
+  function matchupChance(away, home, neutral = false) {
+    return Math.round(100 / (1 + Math.exp(-(power[home] + (neutral ? 0 : 1.5) - power[away]) / 8)));
+  }
+
+  function scenarioMatch(game, seeds) {
+    const {key, round, away, home, winner, neutral} = game;
+    const homeChance = matchupChance(away, home, neutral);
+    function row(team, pct) {
+      return '<button type="button" class="scenario-team" data-match="' + esc(key) + '" data-pick="' + esc(team) +
+        '" aria-pressed="' + (team === winner) + '" aria-label="' + esc(round + ': pick ' + team + ', ' + pct + '% model win chance') +
+        '"><span class="scenario-seed">' + (seeds.indexOf(team) + 1) + '</span>' + logo(team) + esc(team) +
+        '<span class="scenario-pct">' + pct + '%</span></button>';
+    }
+    return '<div class="scenario-match">' + row(away, 100 - homeChance) + row(home, homeChance) + '</div>';
+  }
+
+  function scenarioTree(side, seeds, games, renderMatch = game => scenarioMatch(game, seeds)) {
+    const [wild, divisional, championship] = [games.slice(0,3), games.slice(3,5), games[5]];
+    const wildY = [40,114,188,262];
+    const divY = [95,218];
+    const champY = 152;
+    function slot(x, y, content) {
+      return '<div class="scenario-slot" style="--x:' + x + '%;--y:' + y + 'px">' + content + '</div>';
+    }
+    function line(x, y, bend, end, endY) {
+      return '<path d="M' + x + ' ' + y + ' H' + bend + ' V' + endY + ' H' + end + '"/>';
+    }
+    const inputs = wild.map(game => game.winner).concat(seeds[0]);
+    const paths = inputs.map((team, i) => {
+      const target = divisional.findIndex(game => [game.away, game.home].includes(team));
+      return line(280, wildY[i], target === 0 ? 305 : 333, 360, divY[target]);
+    }).concat(divY.map(y => line(640, y, 680, 720, champY))).join('');
+    return '<div class="scenario-tree-scroll"><section class="scenario-conference" aria-label="' + side + ' playoff bracket"><h3>' + side + '</h3>' +
+      '<div class="scenario-rounds"><span>Wild Card</span><span>Divisional</span><span>Conference Championship</span></div>' +
+      '<div class="scenario-tree"><svg class="scenario-lines" aria-hidden="true" viewBox="0 0 1000 304" preserveAspectRatio="none">' + paths + '</svg>' +
+      wild.map((game,i) => slot(0,wildY[i],renderMatch(game))).join('') +
+      slot(0,wildY[3],'<div class="scenario-bye"><span class="scenario-seed">1</span>' + logo(seeds[0]) +
+        esc(seeds[0]) + '<span class="scenario-pct">Bye</span></div>') +
+      divisional.map((game,i) => slot(36,divY[i],renderMatch(game))).join('') +
+      slot(72,champY,renderMatch(championship)) + '</div></section></div>';
+  }
+
+
+  function renderSchedule() {
+    gamesPanel.innerHTML = schedule.map(([week, away, home], id) => {
+      if (week !== Number(weekSelect.value)) return '';
+      const locked = regularPicks.get(id);
+      const model = favorite(away, home, false);
+      const homeChance = matchupChance(away, home);
+      function button(pick, label, css, body) {
+        const state = pickState(pick, model, locked);
+        return '<button type="button" class="' + css + '" data-game="' + id + '" data-pick="' + esc(pick) +
+          '" data-state="' + state + '" aria-label="' + esc(pickLabel(label,state)) +
+          '" data-label="' + esc(label) + '" aria-pressed="' + (state === 'locked') + '">' + body + '</button>';
+      }
+      function teamButton(team, pct) {
+        return button(team, 'Pick ' + team + ', ' + pct + '% model win chance', 'team-pick',
+          logo(team) + '<strong>' + esc(team) + '</strong><small>' + pct + '% win</small>');
+      }
+      return '<div class="machine-pick" role="group" data-model="' + esc(model) + '" aria-label="' + esc(away + ' at ' + home) + '">' +
+        teamButton(away, 100-homeChance) + button('tie','Pick a tie','tie-pick','Tie') + teamButton(home, homeChance) + '</div>';
+    }).join('');
+  }
+
+  function pickState(pick, model, locked) {
+    if (locked) return pick === locked ? 'locked' : 'open';
+    return pick === model ? 'model' : 'open';
+  }
+
+  function pickLabel(label, state) {
+    if (state === 'locked') return label + '. Locked result. Click again to unlock.';
+    return state === 'model' ? label + '. Model favorite. Click to lock.' : label;
+  }
+
+  function projectPlayoffs(seeds, choose) {
+    const outcome = { seeds, wc:{}, div:{}, conf:{} };
+    const matchups = [];
+    function play(round, away, home, neutral = false) {
+      const key = [round, away, home].join('/');
+      const winner = choose(key, away, home, neutral);
+      matchups.push({key, round, away, home, winner, neutral});
+      return winner;
+    }
+    ['AFC','NFC'].forEach(side => {
+      const s = seeds[side];
+      outcome.wc[side] = [1,2,3].map(i => play(side + ' Wild Card', s[7-i], s[i]));
+      const survivors = outcome.wc[side].slice().sort((a,b) => s.indexOf(a) - s.indexOf(b));
+      outcome.div[side] = [
+        play(side + ' Divisional', survivors[2], s[0]),
+        play(side + ' Divisional', survivors[1], survivors[0])
+      ];
+      const finalists = outcome.div[side].slice().sort((a,b) => s.indexOf(a) - s.indexOf(b));
+      outcome.conf[side] = play(side + ' Championship', finalists[1], finalists[0]);
+    });
+    outcome.sb = play('Super Bowl LXI', outcome.conf.AFC, outcome.conf.NFC, true);
+    return {outcome, matchups};
+  }
+
+  function renderScenario() {
+    const scenario = scenarioSeeds();
+    const { seeds } = scenario;
+    const {outcome, matchups} = projectPlayoffs(seeds, (key, away, home, neutral) =>
+      playoffPicks.get(key) || favorite(away, home, neutral));
+    const activeMatchups = new Set(matchups.map(game => game.key));
+    playoffPicks.forEach((pick, key) => { if (!activeMatchups.has(key)) playoffPicks.delete(key); });
+    const real = computeReal(outcome);
+    const flat = flattenReal(real);
+    const scores = PREDICTIONS.map(p => ({ name:p.name, score:scorePerson(p, flat, real).total }))
+      .sort((a,b) => b.score - a.score);
+    const leaders = scores.filter(p => p.score === scores[0].score).map(p => p.name);
+
+    document.getElementById('machineResults').innerHTML =
+      '<h3>Projected pool ' + (leaders.length > 1 ? 'tie' : 'winner') + ': ' + esc(leaders.join(' / ')) + '</h3>' +
+      '<div class="machine-scoreboard">' + scores.map(p => '<div class="machine-score">' +
+        esc(p.name) + '<strong>' + p.score + ' pts</strong></div>').join('') +
+      '<div class="machine-score">Super Bowl pick<strong>' + logo(outcome.sb) + esc(outcome.sb) + '</strong></div></div>' +
+      '<p class="sub">Projected Super Bowl: ' + esc(outcome.conf.AFC) + ' vs ' + esc(outcome.conf.NFC) + '</p>' +
+      '<div id="machineOdds" aria-live="polite"></div>' +
+      '<div class="machine-seeds">' + ['AFC','NFC'].map(side => '<div><h3>' + side + ' seeds</h3><ol>' +
+        seeds[side].map(team => '<li>' + logo(team) + esc(team) + ' <small>' + recordText(scenario.records[team]) +
+          '</small></li>').join('') + '</ol></div>').join('') + '</div>';
+    renderStandings(scenario);
+
+    playoffPanel.innerHTML = scenarioTree('AFC', seeds.AFC, matchups.slice(0,6)) +
+      scenarioTree('NFC', seeds.NFC, matchups.slice(6,12)) +
+      '<section class="scenario-final"><h3>Super Bowl LXI · Neutral field</h3>' +
+      scenarioMatch(matchups[12], {
+        indexOf(team) {
+          return (seeds.AFC.includes(team) ? seeds.AFC : seeds.NFC).indexOf(team);
+        }
+      }) + '</section>';
+    oddsResult = undefined;
+    if (!document.getElementById('machineView').hidden) renderOdds(true);
+  }
+
+  weekSelect.innerHTML = [14,15,16,17,18].map(week => '<option value="' + week + '">Week ' + week + '</option>').join('');
+  weekSelect.addEventListener('change', renderSchedule);
+
+  gamesPanel.addEventListener('click', event => {
+    const button = event.target.closest('button[data-game]');
+    if (!button || !gamesPanel.contains(button)) return;
+
+    const id = Number(button.dataset.game);
+    const pick = button.dataset.pick;
+    if (regularPicks.get(id) === pick) regularPicks.delete(id);
+    else regularPicks.set(id, pick);
+    const group = button.parentElement;
+    const locked = regularPicks.get(id);
+    group.querySelectorAll('button').forEach(option => {
+      const state = pickState(option.dataset.pick, group.dataset.model, locked);
+      option.dataset.state = state;
+      option.setAttribute('aria-pressed', String(state === 'locked'));
+      option.setAttribute('aria-label', pickLabel(option.dataset.label, state));
+    });
+    renderScenario();
+  });
+  standingsButtons.forEach(button => button.addEventListener('click', () => {
+    standingsMode = button.dataset.standings;
+    standingsButtons.forEach(mode => mode.setAttribute('aria-pressed', String(mode === button)));
+    renderStandings(scenarioSeeds());
+  }));
+
+  playoffPanel.addEventListener('click', event => {
+    const button = event.target.closest('button[data-match]');
+    if (!button || !playoffPanel.contains(button)) return;
+    const {match, pick} = button.dataset;
+    if (playoffPicks.get(match) === pick) playoffPicks.delete(match);
+    else playoffPicks.set(match, pick);
+    renderScenario();
+    const changed = [...playoffPanel.querySelectorAll('button[data-match]')]
+      .find(row => row.dataset.match === match && row.dataset.pick === pick);
+    if (changed) changed.focus({preventScroll:true});
+  });
+  document.getElementById('machineReset').addEventListener('click', () => {
+    regularPicks.clear();
+    playoffPicks.clear();
+    activeReplay = undefined;
+    replayBar.hidden = true;
+    renderSchedule();
+    renderScenario();
+  });
+
+  const oddsStatus = document.getElementById('oddsStatus');
+  const oddsCards = document.getElementById('oddsCards');
+  const rootingWeek = document.getElementById('rootingWeek');
+  let oddsResult;
+  let defaultOdds;
+  let oddsTimer;
+  rootingWeek.innerHTML = [14,15,16,17,18].map(week => '<option value="' + week + '">Week ' + week + '</option>').join('') +
+    '<option value="playoffs">Playoffs</option>';
+  rootingWeek.addEventListener('change', renderRootingGuide);
+
+  function simulateOdds() {
+    const total = 8000;
+    const outright = [0,0,0];
+    const ties = [0,0,0];
+    const equity = [0,0,0];
+    const effects = new Map();
+    const paths = [];
+    const upcoming = schedule.map(([week, away, home], i) => ({
+      week, away, home, key:String(i), fixed:regularPicks.get(i),
+      probability:matchupChance(away, home) / 100
+    }));
+
+    const locked = new Map(playoffPicks);
+    const fixedField = locked.size ? scenarioSeeds().seeds : null;
+    if (fixedField) {
+      const {matchups} = projectPlayoffs(fixedField, (key, away, home, neutral) =>
+        locked.get(key) || favorite(away, home, neutral));
+      const finalLocked = locked.has(matchups[12].key);
+      for (let start = 0; start <= 6; start += 6) {
+        const conferenceGames = matchups.slice(start, start + 6);
+        const rounds = [0,0,0,1,1,2];
+        const latest = finalLocked ? 3 : Math.max(-1, ...conferenceGames.map((game,i) => locked.has(game.key) ? rounds[i] : -1));
+        conferenceGames.forEach((game,i) => { if (rounds[i] < latest) locked.set(game.key, game.winner); });
+      }
+    }
+    const fixedRegular = fixedField ? upcoming.map(g => {
+      const pick = g.fixed || favorite(g.away, g.home, false);
+      return pick === 'tie' ? 'T' : pick === g.home ? 'H' : 'A';
+    }).join('') : null;
+    let seed = simulationSeed;
+    function random() {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    function record(game, winner, leaders) {
+      if (!effects.has(game.key)) effects.set(game.key, {
+        ...game, counts:[0,0], credits:[[0,0,0],[0,0,0]]
+      });
+      const entry = effects.get(game.key);
+      const side = winner === game.away ? 0 : 1;
+      entry.counts[side]++;
+      leaders.forEach(i => entry.credits[side][i] += 1 / leaders.length);
+    }
+    for (let sample = 0; sample < total; sample++) {
+
+      const winners = fixedField ? null : upcoming.map(g => {
+        const draw = random();
+        return g.fixed || (draw < g.probability ? g.home : g.away);
+      });
+      const seeds = fixedField || scenarioSeeds(winners).seeds;
+      const {outcome, matchups} = projectPlayoffs(seeds, (key, away, home, neutral) => {
+        const draw = random();
+        return locked.get(key) || (draw < matchupChance(away, home, neutral) / 100 ? home : away);
+      });
+      const real = computeReal(outcome);
+      const flat = flattenReal(real);
+      const scores = PREDICTIONS.map(p => scorePerson(p, flat, real).total);
+
+      const postseason = matchups.map(game => game.winner === game.home ? 'H' : 'A').join('');
+      const regular = fixedField ? fixedRegular : upcoming.map((g,i) =>
+        winners[i] === 'tie' ? 'T' : winners[i] === g.home ? 'H' : 'A').join('');
+      paths.push({regular, postseason, scores, afc:outcome.conf.AFC, nfc:outcome.conf.NFC, sb:outcome.sb,
+        route:seeds.AFC.concat(seeds.NFC).join('/') + '/' + postseason});
+      const best = Math.max(...scores);
+      const leaders = [0,1,2].filter(i => scores[i] === best);
+      leaders.forEach(i => {
+        equity[i] += 1 / leaders.length;
+        (leaders.length === 1 ? outright : ties)[i]++;
+      });
+      if (!fixedField) upcoming.forEach((game, i) => { if (!game.fixed) record(game, winners[i], leaders); });
+      matchups.forEach(game => { if (!locked.has(game.key)) record(game, game.winner, leaders); });
+    }
+    return {total, outright, ties, equity, fixedField, paths, effects:[...effects.values()]};
+  }
+
+  function asPercent(value) { return (100 * value).toFixed(1) + '%'; }
+
+  function renderRootingGuide() {
+    if (!oddsResult) return;
+    const week = rootingWeek.value || '14';
+    document.getElementById('rootingGuide').innerHTML = PREDICTIONS.map((person, i) => {
+      const ranked = oddsResult.effects.filter(g =>
+        (week === 'playoffs' ? !!g.round : g.week === Number(week)) && g.counts.every(n => n >= 60))
+        .map(g => {
+          const chances = g.credits.map((credit, side) => credit[i] / g.counts[side]);
+          const side = chances[0] >= chances[1] ? 0 : 1;
+          return {g, root:side ? g.home : g.away, other:side ? g.away : g.home,
+            good:chances[side], bad:chances[1-side], swing:chances[side] - chances[1-side]};
+        }).filter(g => g.swing >= .005).sort((a,b) => b.swing - a.swing).slice(0,5);
+      return '<section class="rooting-person" style="--person:' + person.pid + '"><h3>' + esc(person.name) +
+        '</h3>' + (ranked.length ? '<ol>' + ranked.map(({g,root,other,good,bad,swing}) =>
+          '<li>' + logo(root) + '<strong>Root for ' + esc(root) + '</strong> <span class="rooting-help">+' +
+          (100*swing).toFixed(1) + ' pp</span><small>' + (g.round ? esc(g.round) + ' · ' : '') +
+          asPercent(good) + ' if ' + esc(root) + ' win / ' + asPercent(bad) + ' if ' + esc(other) + ' win</small></li>'
+        ).join('') + '</ol>' : '<p>No unlocked games with a clear swing in this scenario.</p>') + '</section>';
+    }).join('');
+  }
+
+
+
+  const scenarioPlayer = document.getElementById('scenarioPlayer');
+  const scenarioChart = document.getElementById('scenarioChart');
+  const scenarioRoutes = document.getElementById('scenarioRoutes');
+  const scenarioPrev = document.getElementById('scenarioPrev');
+  const scenarioNext = document.getElementById('scenarioNext');
+  const replayBar = document.getElementById('scenarioReplay');
+  let simulationSeed = 20261209;
+  let scenarioBucket;
+  let scenarioPage = 0;
+  let activeReplay;
+  scenarioPlayer.innerHTML = PREDICTIONS.map((p,i) => '<option value="' + i + '">' + esc(p.name) + '</option>').join('');
+
+  function marginLabel(bucket) {
+    if (!bucket) return 'Tie';
+    const start = (Math.abs(bucket) - 1) * 4;
+    return (bucket > 0 ? 'Win' : 'Loss') + ' by ' + (start + .5) + '–' + (start + 4) + ' pts';
+  }
+
+  function renderExplorer() {
+    if (!oddsResult) return;
+    const player = Number(scenarioPlayer.value || 0);
+    const groups = new Map();
+    oddsResult.paths.forEach((path,i) => {
+      const others = path.scores.filter((score,index) => index !== player);
+      const margin = path.scores[player] - Math.max(...others);
+      const bucket = Math.sign(margin) * Math.ceil(Math.abs(margin) / 4);
+      if (!groups.has(bucket)) groups.set(bucket, { count:0, routes:new Map() });
+      const group = groups.get(bucket);
+      group.count++;
+      const route = group.routes.get(path.route);
+      if (route) route.count++;
+      else group.routes.set(path.route, { index:i, count:1 });
+    });
+    if (!groups.has(scenarioBucket)) {
+      const entries = [...groups].sort((a,b) => b[1].count - a[1].count);
+      scenarioBucket = (entries.find(([bucket]) => bucket > 0) || entries[0])[0];
+      scenarioPage = 0;
+    }
+    const max = Math.max(...[...groups.values()].map(group => group.count));
+    scenarioChart.innerHTML = [...groups].sort((a,b) => a[0] - b[0]).map(([bucket, group]) => {
+      const label = marginLabel(bucket);
+      const share = asPercent(group.count / oddsResult.total);
+      return '<button type="button" class="scenario-bar" data-bucket="' + bucket + '" data-kind="' +
+        (bucket > 0 ? 'win' : bucket < 0 ? 'loss' : 'tie') + '" aria-pressed="' + (bucket === scenarioBucket) +
+        '" title="' + label + ' · ' + share + '" aria-label="' + label + ', ' + share + ' of simulations">' +
+        '<span style="height:' + Math.max(3,100 * group.count / max) + 'px"></span><small>' +
+        (bucket === 0 ? 'Tie' : (bucket > 0 ? '+' : '−') + Math.abs(bucket * 4)) + '</small></button>';
+    }).join('');
+    const group = groups.get(scenarioBucket);
+    const routes = [...group.routes.values()].sort((a,b) => b.count - a.count || a.index - b.index);
+    const size = 6;
+    const pages = Math.ceil(routes.length / size);
+    scenarioPage = Math.min(scenarioPage, pages-1);
+    document.getElementById('scenarioRange').textContent = PREDICTIONS[player].name + ' · ' + marginLabel(scenarioBucket) +
+      ' · ' + group.count.toLocaleString() + ' runs (' + asPercent(group.count / oddsResult.total) + ') · ' +
+      routes.length.toLocaleString() + ' distinct playoff paths';
+    scenarioRoutes.innerHTML = routes.slice(scenarioPage * size, (scenarioPage + 1) * size).map(({index,count}) => {
+      const path = oddsResult.paths[index];
+      return '<article class="scenario-route"><h3>' + logo(path.sb) + esc(path.sb) + ' win the Super Bowl</h3>' +
+        '<p>' + esc(path.afc) + ' vs ' + esc(path.nfc) + '</p><p>' +
+        PREDICTIONS.map((p, i) => esc(p.name) + ' <strong>' + path.scores[i] + '</strong>').join(' · ') +
+        '</p><p>' + count.toLocaleString() + ' simulated runs</p><button type="button" data-replay="' + index + '">Replay scenario</button></article>';
+    }).join('');
+    document.getElementById('scenarioPage').textContent = (scenarioPage + 1) + ' / ' + pages;
+    scenarioPrev.disabled = scenarioPage === 0;
+    scenarioNext.disabled = scenarioPage === pages - 1;
+  }
+
+  function replayPath(path) {
+    if (!activeReplay) activeReplay = { regular:[...regularPicks], playoff:[...playoffPicks] };
+    regularPicks.clear();
+    playoffPicks.clear();
+    schedule.forEach(([,away,home],i) => regularPicks.set(i,
+      path.regular[i] === 'T' ? 'tie' : path.regular[i] === 'H' ? home : away));
+    const {seeds} = scenarioSeeds();
+    let game = 0;
+    projectPlayoffs(seeds, (key, away, home) => {
+      const winner = path.postseason[game++] === 'H' ? home : away;
+      playoffPicks.set(key, winner);
+      return winner;
+    });
+    replayBar.hidden = false;
+    renderSchedule();
+    renderScenario();
+    showView('machineView');
+    replayBar.scrollIntoView({block:'nearest'});
+  }
+
+  scenarioPlayer.addEventListener('change', () => { scenarioBucket = undefined; scenarioPage = 0; renderExplorer(); });
+  scenarioChart.addEventListener('click', event => {
+    const button = event.target.closest('button[data-bucket]');
+    if (!button) return;
+    scenarioBucket = Number(button.dataset.bucket);
+    scenarioPage = 0;
+    renderExplorer();
+    scenarioChart.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  });
+  scenarioPrev.addEventListener('click', () => { if (scenarioPage > 0) { scenarioPage--; renderExplorer(); } });
+  scenarioNext.addEventListener('click', () => { if (!scenarioNext.disabled) { scenarioPage++; renderExplorer(); } });
+  scenarioRoutes.addEventListener('click', event => {
+    const button = event.target.closest('button[data-replay]');
+    const path = button && oddsResult?.paths[Number(button.dataset.replay)];
+    if (path) replayPath(path);
+  });
+  document.getElementById('scenarioSimulate').addEventListener('click', () => {
+    simulationSeed++;
+    scenarioBucket = undefined;
+    scenarioPage = 0;
+    renderOdds(true);
+  });
+  document.getElementById('scenarioRestore').addEventListener('click', () => {
+    if (!activeReplay) return;
+    regularPicks.clear();
+    playoffPicks.clear();
+    activeReplay.regular.forEach(([key,value]) => regularPicks.set(key,value));
+    activeReplay.playoff.forEach(([key,value]) => playoffPicks.set(key,value));
+    activeReplay = undefined;
+    replayBar.hidden = true;
+    renderSchedule();
+    renderScenario();
+    showView('oddsView');
+  });
+
+  function renderOdds(invalidate = false) {
+    if (invalidate) oddsResult = undefined;
+    const inline = document.getElementById('machineOdds');
+    if (oddsResult) {
+      paintOdds(inline);
+      return;
+    }
+    oddsStatus.textContent = 'Updating live pool odds…';
+    if (inline) inline.textContent = 'Updating live pool odds…';
+    clearTimeout(oddsTimer);
+    oddsTimer = setTimeout(() => {
+      oddsResult = simulateOdds();
+      paintOdds(document.getElementById('machineOdds'));
+    }, 35);
+  }
+
+  function paintOdds(inline) {
+    const {total, outright, ties, equity, fixedField} = oddsResult;
+    const chances = equity.map(value => value / total);
+    if (!defaultOdds && !regularPicks.size && !playoffPicks.size) defaultOdds = chances;
+    const note = fixedField
+      ? 'Playoff scenario · projected seeds and earlier rounds required by your picks are locked'
+      : 'Season simulation · first-place share splits ties';
+    oddsStatus.textContent = total.toLocaleString() + ' simulations · ' + note;
+    oddsCards.innerHTML = PREDICTIONS.map((p, i) =>
+      '<section class="odds-person" style="--person:' + p.pid + '"><h3>' + esc(p.name) +
+      '</h3><strong>' + asPercent(chances[i]) + '</strong> first-place share' +
+      '<progress aria-label="' + esc(p.name) + ' first-place share" value="' + equity[i] + '" max="' + total + '"></progress>' +
+      '<p>' + asPercent(outright[i] / total) + ' outright win · ' + asPercent(ties[i] / total) +
+      ' tied for first</p></section>').join('');
+    if (inline) {
+      inline.innerHTML = '<h3>Live pool odds</h3><div class="machine-scoreboard">' +
+        PREDICTIONS.map((p, i) => {
+          const delta = defaultOdds ? 100 * (chances[i] - defaultOdds[i]) : 0;
+          const change = Math.abs(delta) < .05 ? '' : ' <small class="' +
+            (delta > 0 ? 'odds-up' : 'odds-down') + '">' +
+            (delta > 0 ? '+' : '−') + Math.abs(delta).toFixed(1) + ' pp</small>';
+          return '<div class="machine-score">' + esc(p.name) +
+            '<strong>' + asPercent(chances[i]) + change + '</strong></div>';
+        }).join('') + '</div><p class="sub">' + note + '.</p>';
+    }
+    renderRootingGuide();
+    if (!document.getElementById('oddsView').hidden) renderExplorer();
+  }
+
+
+  const bracketPlayers = document.getElementById('bracketPlayers');
+  const originalBracket = document.getElementById('originalBracket');
+
+  function originalMatch(game, seedFor) {
+    const rows = [game.away, game.home].map(team => {
+      const advanced = team === game.winner;
+      return '<div class="scenario-team original-bracket-row"' + (advanced ? ' data-advanced' : '') + '>' +
+        '<span class="scenario-seed">' + seedFor(team) + '</span>' + logo(team) + esc(team) +
+        (advanced ? '<small>' + (game.neutral ? 'Champion' : 'Advances') + '</small>' : '') + '</div>';
+    });
+    return '<div class="scenario-match" role="group" aria-label="' + esc(game.round) + '">' + rows.join('') + '</div>';
+  }
+
+  function renderOriginalBracket(person) {
+    const seeds = { AFC:person.AFC.seeds, NFC:person.NFC.seeds };
+    const {matchups} = projectPlayoffs(seeds, (key, away, home, neutral) => {
+      if (neutral) return person.sb;
+      const round = key.split('/')[0];
+      const picks = person[round.slice(0,3)];
+      if (round.endsWith('Championship')) return picks.champ;
+      const winners = round.endsWith('Wild Card') ? picks.wc : picks.div;
+      return winners.find(team => team === away || team === home);
+    });
+    bracketPlayers.querySelectorAll('[data-player]').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.player === person.id)));
+    function conference(side, games) {
+      return scenarioTree(side, seeds[side], games, game => originalMatch(game, team => seeds[side].indexOf(team) + 1));
+    }
+    originalBracket.innerHTML = '<div style="--bracket-person:' + person.pid + '">' +
+      '<div class="original-bracket-summary"><h3>' + esc(person.name) + '</h3><p>Super Bowl pick: <strong>' + esc(person.tag) +
+      '</strong></p></div>' + conference('AFC', matchups.slice(0,6)) + conference('NFC', matchups.slice(6,12)) +
+      '<section class="scenario-final"><h3>Super Bowl LXI</h3>' + originalMatch(matchups[12], team =>
+        (seeds.AFC.includes(team) ? seeds.AFC : seeds.NFC).indexOf(team) + 1) + '</section></div>';
+  }
+
+  bracketPlayers.innerHTML = PREDICTIONS.map(person => '<button type="button" data-player="' + esc(person.id) +
+    '" aria-pressed="false">' + esc(person.name) + '</button>').join('');
+  bracketPlayers.addEventListener('click', event => {
+    const button = event.target.closest('button[data-player]');
+    if (!button || !bracketPlayers.contains(button)) return;
+    const person = PREDICTIONS.find(prediction => prediction.id === button.dataset.player);
+    if (person) renderOriginalBracket(person);
+  });
+  renderOriginalBracket(PREDICTIONS[0]);
+
+
+  const poolTab = document.getElementById('showPool');
+  const machineTab = document.getElementById('showMachine');
+  const oddsTab = document.getElementById('showOdds');
+  const bracketsTab = document.getElementById('showBrackets');
+  const views = [['poolView',poolTab],['machineView',machineTab],['oddsView',oddsTab],['bracketsView',bracketsTab]];
+  function showView(id) {
+    views.forEach(([view, tab]) => {
+      document.getElementById(view).hidden = view !== id;
+      tab.setAttribute('aria-pressed', String(view === id));
+    });
+    if (id === 'oddsView' || id === 'machineView') renderOdds();
+  }
+  views.forEach(([id, button]) => button.addEventListener('click', () => {
+    const hash = id === 'bracketsView' ? '#brackets' : '';
+    if (hash || window.location.hash === '#brackets') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + hash);
+    }
+    showView(id);
+  }));
+  if (window.location.hash === '#brackets') showView('bracketsView');
+  renderSchedule();
+  const modelRecords = scenarioSeeds().records;
+  renderScenario();
 
   renderAll();
 
