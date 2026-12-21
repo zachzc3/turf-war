@@ -320,7 +320,8 @@
   .scenario-team{width:100%;background:var(--surface);border:0;text-align:left;cursor:pointer}
   .scenario-team + .scenario-team{border-top:1px solid var(--line)}
   .scenario-team[aria-pressed=true]{background:var(--good-bg);box-shadow:inset 3px 0 var(--accent);font-weight:700}
-  .scenario-team:hover{box-shadow:inset 0 0 0 1px var(--ink-muted)}
+  .scenario-team:disabled{cursor:default}
+  .scenario-team:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--ink-muted)}
   .scenario-team:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .scenario-team .machine-logo,.scenario-bye .machine-logo{width:23px;height:23px;margin:0}
   .scenario-seed{color:var(--ink-muted);min-width:1.2em;font-variant-numeric:tabular-nums}
@@ -477,7 +478,7 @@
   </div>
   <section class="card" id="machineView" hidden>
     <h2>Playoff Machine</h2>
-    <p class="sub">Change any result in Weeks 15–18 to see the projected seeds, Super Bowl winner, and Turf War scores.</p>
+    <p class="sub" id="machineIntro">Change any result in Weeks 15–18 to see the projected seeds, Super Bowl winner, and Turf War scores.</p>
 
     <div class="scenario-replay" id="scenarioReplay" hidden><strong>Replaying a simulated result</strong><button type="button" id="scenarioRestore">Restore my picks &amp; return to scenarios</button></div>
     <div class="machine-layout">
@@ -941,6 +942,10 @@
     NFC: ACTUAL.seeds.NFC.concat(['Rams','Packers','Commanders','Buccaneers','Cowboys','Falcons','Cardinals','Saints','Eagles'])
   };
   const power = Object.fromEntries(ratings.map(([team, , rating]) => [team, rating]));
+  // With no games left in the schedule, the seeds are final and real playoff results apply.
+  const regularSeasonOver = !schedule.length;
+  const remainingWeeks = [...new Set(schedule.map(([week]) => week))].sort((a,b) => a - b);
+  const weekOptions = remainingWeeks.map(week => '<option value="' + week + '">Week ' + week + '</option>').join('');
   const regularPicks = new Map();
   const playoffPicks = new Map();
   const weekSelect = document.getElementById('machineWeek');
@@ -1033,6 +1038,10 @@
     }
     const seeds = {};
     ['AFC','NFC'].forEach((side, index) => {
+      if (regularSeasonOver) {
+        seeds[side] = ACTUAL.seeds[side].slice();
+        return;
+      }
       const conference = divisions.slice(index * 4, index * 4 + 4);
       const winners = order(conference.map(division => order(division, side)[0]), side);
       const wildCards = order(conference.flat().filter(team => !winners.includes(team)), side);
@@ -1042,6 +1051,17 @@
   }
 
 
+  // The real winner of a playoff game that has been played (from ACTUAL), otherwise undefined.
+  function actualWinner(key, away, home) {
+    if (!regularSeasonOver) return undefined;
+    const round = key.split('/')[0];
+    const side = round.slice(0,3);
+    const winners = round.startsWith('Super Bowl') ? [ACTUAL.sb]
+      : round.endsWith('Wild Card') ? ACTUAL.wc[side]
+      : round.endsWith('Divisional') ? ACTUAL.div[side] : [ACTUAL.conf[side]];
+    return winners.find(team => team && (team === away || team === home));
+  }
+
   function matchupChance(away, home, neutral = false) {
     return Math.round(100 / (1 + Math.exp(-(power[home] + (neutral ? 0 : 1.5) - power[away]) / 8)));
   }
@@ -1049,7 +1069,15 @@
   function scenarioMatch(game, seeds) {
     const {key, round, away, home, winner, neutral} = game;
     const homeChance = matchupChance(away, home, neutral);
+    const final = actualWinner(key, away, home);
     function row(team, pct) {
+      if (final) {
+        const won = team === final;
+        return '<button type="button" class="scenario-team" disabled aria-pressed="' + won + '" aria-label="' +
+          esc(round + ': ' + team + (won ? ' won' : ' lost') + ', final') + '"><span class="scenario-seed">' +
+          (seeds.indexOf(team) + 1) + '</span>' + logo(team) + esc(team) +
+          '<span class="scenario-pct">' + (won ? 'Won' : 'Lost') + '</span></button>';
+      }
       return '<button type="button" class="scenario-team" data-match="' + esc(key) + '" data-pick="' + esc(team) +
         '" aria-pressed="' + (team === winner) + '" aria-label="' + esc(round + ': pick ' + team + ', ' + pct + '% model win chance') +
         '"><span class="scenario-seed">' + (seeds.indexOf(team) + 1) + '</span>' + logo(team) + esc(team) +
@@ -1144,7 +1172,7 @@
     const scenario = scenarioSeeds();
     const { seeds } = scenario;
     const {outcome, matchups} = projectPlayoffs(seeds, (key, away, home, neutral) =>
-      playoffPicks.get(key) || favorite(away, home, neutral));
+      actualWinner(key, away, home) || playoffPicks.get(key) || favorite(away, home, neutral));
     const activeMatchups = new Set(matchups.map(game => game.key));
     playoffPicks.forEach((pick, key) => { if (!activeMatchups.has(key)) playoffPicks.delete(key); });
     const real = computeReal(outcome);
@@ -1154,11 +1182,11 @@
     const leaders = scores.filter(p => p.score === scores[0].score).map(p => p.name);
 
     document.getElementById('machineResults').innerHTML =
-      '<h3>Projected pool ' + (leaders.length > 1 ? 'tie' : 'winner') + ': ' + esc(leaders.join(' / ')) + '</h3>' +
+      '<h3>' + (ACTUAL.sb && regularSeasonOver ? 'Final' : 'Projected') + ' pool ' + (leaders.length > 1 ? 'tie' : 'winner') + ': ' + esc(leaders.join(' / ')) + '</h3>' +
       '<div class="machine-scoreboard">' + scores.map(p => '<div class="machine-score">' +
         esc(p.name) + '<strong>' + p.score + ' pts</strong></div>').join('') +
-      '<div class="machine-score">Super Bowl pick<strong>' + logo(outcome.sb) + esc(outcome.sb) + '</strong></div></div>' +
-      '<p class="sub">Projected Super Bowl: ' + esc(outcome.conf.AFC) + ' vs ' + esc(outcome.conf.NFC) + '</p>' +
+      '<div class="machine-score">Super Bowl ' + (ACTUAL.sb && regularSeasonOver ? 'winner' : 'pick') + '<strong>' + logo(outcome.sb) + esc(outcome.sb) + '</strong></div></div>' +
+      '<p class="sub">' + (regularSeasonOver && ACTUAL.conf.AFC && ACTUAL.conf.NFC ? '' : 'Projected ') + 'Super Bowl: ' + esc(outcome.conf.AFC) + ' vs ' + esc(outcome.conf.NFC) + '</p>' +
       '<div id="machineOdds" aria-live="polite"></div>' +
       '<div class="machine-seeds">' + ['AFC','NFC'].map(side => '<div><h3>' + side + ' seeds</h3><ol>' +
         seeds[side].map(team => '<li>' + logo(team) + esc(team) + ' <small>' + recordText(scenario.records[team]) +
@@ -1177,7 +1205,16 @@
     if (!document.getElementById('machineView').hidden) renderOdds(true);
   }
 
-  weekSelect.innerHTML = [15,16,17,18].map(week => '<option value="' + week + '">Week ' + week + '</option>').join('');
+  weekSelect.innerHTML = weekOptions;
+  if (regularSeasonOver) {
+    weekSelect.closest('label').hidden = true;
+    weekSelect.closest('label').style.display = 'none';
+    document.querySelector('.machine-pick-legend').textContent =
+      'The regular season is over and the seeds are final.' +
+      (ACTUAL.sb ? '' : ' Pick the remaining playoff games in the bracket below.');
+    document.getElementById('machineIntro').textContent = ACTUAL.sb ? 'The playoffs are over. Every result is final.' :
+      'Pick the remaining playoff games to see the Super Bowl winner and Turf War scores. Finished games are locked.';
+  }
   weekSelect.addEventListener('change', renderSchedule);
 
   gamesPanel.addEventListener('click', event => {
@@ -1230,7 +1267,7 @@
   let oddsResult;
   let defaultOdds;
   let oddsTimer;
-  rootingWeek.innerHTML = [15,16,17,18].map(week => '<option value="' + week + '">Week ' + week + '</option>').join('') +
+  rootingWeek.innerHTML = weekOptions +
     '<option value="playoffs">Playoffs</option>';
   rootingWeek.addEventListener('change', renderRootingGuide);
 
@@ -1247,8 +1284,13 @@
     }));
 
     const locked = new Map(playoffPicks);
-    const fixedField = locked.size ? scenarioSeeds().seeds : null;
+    const fixedField = locked.size || regularSeasonOver ? scenarioSeeds().seeds : null;
     if (fixedField) {
+      projectPlayoffs(fixedField, (key, away, home, neutral) => {
+        const final = actualWinner(key, away, home);
+        if (final) locked.set(key, final);
+        return final || locked.get(key) || favorite(away, home, neutral);
+      });
       const {matchups} = projectPlayoffs(fixedField, (key, away, home, neutral) =>
         locked.get(key) || favorite(away, home, neutral));
       const finalLocked = locked.has(matchups[12].key);
@@ -1313,7 +1355,7 @@
 
   function renderRootingGuide() {
     if (!oddsResult) return;
-    const week = rootingWeek.value || '15';
+    const week = rootingWeek.value;
     document.getElementById('rootingGuide').innerHTML = PREDICTIONS.map((person, i) => {
       const ranked = oddsResult.effects.filter(g =>
         (week === 'playoffs' ? !!g.round : g.week === Number(week)) && g.counts.every(n => n >= 60))
@@ -1477,7 +1519,10 @@
     const {total, outright, ties, equity, fixedField} = oddsResult;
     const chances = equity.map(value => value / total);
     if (!defaultOdds && !regularPicks.size && !playoffPicks.size) defaultOdds = chances;
-    const note = fixedField
+    const note = regularSeasonOver
+      ? (ACTUAL.sb ? 'Season complete · every result is final'
+        : 'Playoff simulation · final seeds and finished games are locked' + (playoffPicks.size ? ', and so are your picks' : ''))
+      : fixedField
       ? 'Playoff scenario · projected seeds and earlier rounds required by your picks are locked'
       : 'Season simulation · first-place share splits ties';
     oddsStatus.textContent = total.toLocaleString() + ' simulations · ' + note;
