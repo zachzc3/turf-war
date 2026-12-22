@@ -478,7 +478,7 @@
   </div>
   <section class="card" id="machineView" hidden>
     <h2>Playoff Machine</h2>
-    <p class="sub" id="machineIntro">Change any result in Weeks 15–18 to see the projected seeds, Super Bowl winner, and Turf War scores.</p>
+    <p class="sub" id="machineIntro">Change any result in Weeks 16–18 to see the projected seeds, Super Bowl winner, and Turf War scores.</p>
 
     <div class="scenario-replay" id="scenarioReplay" hidden><strong>Replaying a simulated result</strong><button type="button" id="scenarioRestore">Restore my picks &amp; return to scenarios</button></div>
     <div class="machine-layout">
@@ -504,8 +504,8 @@
     </section>
     <details class="machine-details">
       <summary>Model and sources</summary>
-      <p class="sub">Starts from the Dec. 21 standings and <a href="https://playoffpicture.org/nfl/power-rankings/">opponent-adjusted power ratings</a> updated Dec. 21, which include every game except Patriots at Chiefs. The default pick favors the higher rating after adding 1.5 points for home field. Matchup percentages use a logistic estimate from that adjusted rating gap. The Super Bowl uses neutral field. The <a href="https://www.nfl.com/schedules/2026/">NFL schedule</a> is fixed for this snapshot.</p>
-      <p class="sub">Seeding uses projected win percentage, head-to-head for tied teams when their remaining matchup provides a decisive result, then the Dec. 21 conference order. Full NFL tiebreakers can produce different seeds. Pool scores use the original Turf War rules.</p>
+      <p class="sub">Starts from the Dec. 22 standings and <a href="https://playoffpicture.org/nfl/power-rankings/">opponent-adjusted power ratings</a> updated Dec. 22, which include every game through Week 15. The default pick favors the higher rating after adding 1.5 points for home field. Matchup percentages use a logistic estimate from that adjusted rating gap. The Super Bowl uses neutral field. The <a href="https://www.nfl.com/schedules/2026/">NFL schedule</a> is fixed for this snapshot.</p>
+      <p class="sub">Seeding uses projected win percentage, head-to-head for tied teams when their remaining matchup provides a decisive result, then the Dec. 22 conference order. Full NFL tiebreakers can produce different seeds. Pool scores use the original Turf War rules.</p>
     </details>
   </section>
 
@@ -576,10 +576,10 @@
   // Snapshot Claude/Zach pushes here by hand and redeploys. Not live-editable on this page.
   var ACTUAL = {
     seeds:{
-      AFC:['Bills','Broncos','Jaguars','Bengals','Chiefs','Steelers','Browns'],
+      AFC:['Bills','Broncos','Jaguars','Bengals','Chiefs','Steelers','Patriots'],
       NFC:['49ers','Bears','Giants','Panthers','Lions','Vikings','Seahawks']
     },
-    seedsAsOf:'Dec 21, 2026 (Week 15, Patriots at Chiefs still to play)',
+    seedsAsOf:'Dec 22, 2026 (after Week 15)',
     wc:{ AFC:[null,null,null], NFC:[null,null,null] },
     div:{ AFC:[null,null], NFC:[null,null] },
     conf:{ AFC:null, NFC:null },
@@ -929,8 +929,8 @@
   }
 
 
-  const ratings = [["49ers",[13,1],7.4],["Bills",[12,2],6.6],["Jaguars",[10,4],6.5],["Chiefs",[9,4],5.4],["Bears",[11,3],5.3],["Seahawks",[9,5],5.1],["Lions",[11,3],4.1],["Vikings",[10,4],3.7],["Bengals",[9,5],2.9],["Rams",[8,6],2.7],["Broncos",[11,3],2.2],["Packers",[8,6],1.9],["Patriots",[7,6],1.7],["Panthers",[8,6],1.6],["Texans",[5,9],1.1],["Steelers",[8,5,1],0.7],["Buccaneers",[5,9],-0.7],["Browns",[8,6],-1.2],["Cowboys",[5,9],-1.4],["Giants",[8,5,1],-1.4],["Jets",[5,9],-1.9],["Commanders",[6,7,1],-2.2],["Ravens",[4,9,1],-3.3],["Saints",[4,10],-3.3],["Raiders",[5,9],-3.4],["Falcons",[4,10],-3.4],["Colts",[4,10],-4.1],["Chargers",[2,12],-5.8],["Titans",[3,11],-6],["Eagles",[4,10],-6.2],["Dolphins",[1,13],-6.8],["Cardinals",[4,10],-7.7]];
-  const schedule = [[15,"Patriots","Chiefs"],[16,"Texans","Eagles"],[16,"Packers","Bears"],[16,"Bills","Broncos"],[16,"Rams","Seahawks"],[16,"Bengals","Colts"],[16,"Commanders","Vikings"],[16,"Buccaneers","Falcons"],[16,"Chargers","Dolphins"],[16,"Cardinals","Saints"],[16,"Patriots","Jets"],[16,"Panthers","Steelers"],[16,"Browns","Ravens"],[16,"Titans","Raiders"],[16,"49ers","Chiefs"],[16,"Jaguars","Cowboys"],[16,"Giants","Lions"],[17,"Ravens","Bengals"],[17,"Broncos","Patriots"],[17,"Chiefs","Chargers"],[17,"Rams","Buccaneers"],[17,"Commanders","Jaguars"],[17,"Saints","Falcons"],[17,"Colts","Browns"],[17,"Giants","Cowboys"],[17,"Steelers","Titans"],[17,"Bills","Dolphins"],[17,"Vikings","Jets"],[17,"Seahawks","Panthers"],[17,"Raiders","Cardinals"],[17,"Lions","Bears"],[17,"Eagles","49ers"],[17,"Texans","Packers"],[18,"Jets","Bills"],[18,"Browns","Bengals"],[18,"Chargers","Broncos"],[18,"Lions","Packers"],[18,"Jaguars","Colts"],[18,"Raiders","Chiefs"],[18,"Seahawks","Rams"],[18,"Bears","Vikings"],[18,"Dolphins","Patriots"],[18,"Buccaneers","Saints"],[18,"Eagles","Giants"],[18,"49ers","Cardinals"],[18,"Cowboys","Commanders"],[18,"Falcons","Panthers"],[18,"Steelers","Ravens"],[18,"Titans","Texans"]];
+  const ratings = [["49ers",[13,1],7.4],["Bills",[12,2],6.7],["Jaguars",[10,4],6.5],["Bears",[11,3],5.4],["Seahawks",[9,5],5.1],["Chiefs",[9,5],5],["Lions",[11,3],4.1],["Vikings",[10,4],3.7],["Bengals",[9,5],2.9],["Rams",[8,6],2.7],["Broncos",[11,3],2.2],["Patriots",[8,6],2.1],["Packers",[8,6],2],["Panthers",[8,6],1.6],["Texans",[5,9],1.1],["Steelers",[8,5,1],0.7],["Buccaneers",[5,9],-0.7],["Browns",[8,6],-1.2],["Giants",[8,5,1],-1.4],["Cowboys",[5,9],-1.4],["Jets",[5,9],-1.9],["Commanders",[6,7,1],-2.2],["Ravens",[4,9,1],-3.3],["Saints",[4,10],-3.3],["Raiders",[5,9],-3.4],["Falcons",[4,10],-3.4],["Colts",[4,10],-4.1],["Chargers",[2,12],-5.8],["Titans",[3,11],-6],["Eagles",[4,10],-6.2],["Dolphins",[1,13],-6.8],["Cardinals",[4,10],-7.8]];
+  const schedule = [[16,"Texans","Eagles"],[16,"Packers","Bears"],[16,"Bills","Broncos"],[16,"Rams","Seahawks"],[16,"Bengals","Colts"],[16,"Commanders","Vikings"],[16,"Buccaneers","Falcons"],[16,"Chargers","Dolphins"],[16,"Cardinals","Saints"],[16,"Patriots","Jets"],[16,"Panthers","Steelers"],[16,"Browns","Ravens"],[16,"Titans","Raiders"],[16,"49ers","Chiefs"],[16,"Jaguars","Cowboys"],[16,"Giants","Lions"],[17,"Ravens","Bengals"],[17,"Broncos","Patriots"],[17,"Chiefs","Chargers"],[17,"Rams","Buccaneers"],[17,"Commanders","Jaguars"],[17,"Saints","Falcons"],[17,"Colts","Browns"],[17,"Giants","Cowboys"],[17,"Steelers","Titans"],[17,"Bills","Dolphins"],[17,"Vikings","Jets"],[17,"Seahawks","Panthers"],[17,"Raiders","Cardinals"],[17,"Lions","Bears"],[17,"Eagles","49ers"],[17,"Texans","Packers"],[18,"Jets","Bills"],[18,"Browns","Bengals"],[18,"Chargers","Broncos"],[18,"Lions","Packers"],[18,"Jaguars","Colts"],[18,"Raiders","Chiefs"],[18,"Seahawks","Rams"],[18,"Bears","Vikings"],[18,"Dolphins","Patriots"],[18,"Buccaneers","Saints"],[18,"Eagles","Giants"],[18,"49ers","Cardinals"],[18,"Cowboys","Commanders"],[18,"Falcons","Panthers"],[18,"Steelers","Ravens"],[18,"Titans","Texans"]];
   const divisions = [
     ['Bills','Patriots','Jets','Dolphins'], ['Steelers','Bengals','Browns','Ravens'],
     ['Jaguars','Texans','Colts','Titans'], ['Broncos','Chiefs','Raiders','Chargers'],
@@ -938,7 +938,7 @@
     ['Panthers','Buccaneers','Falcons','Saints'], ['49ers','Seahawks','Rams','Cardinals']
   ];
   const baseline = {
-    AFC: ACTUAL.seeds.AFC.concat(['Patriots','Texans','Raiders','Jets','Ravens','Colts','Titans','Chargers','Dolphins']),
+    AFC: ACTUAL.seeds.AFC.concat(['Browns','Texans','Raiders','Jets','Ravens','Colts','Titans','Chargers','Dolphins']),
     NFC: ACTUAL.seeds.NFC.concat(['Rams','Packers','Commanders','Buccaneers','Cowboys','Falcons','Cardinals','Saints','Eagles'])
   };
   const power = Object.fromEntries(ratings.map(([team, , rating]) => [team, rating]));
